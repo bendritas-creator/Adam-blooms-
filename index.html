@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ضحايا آدم بلومز</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
+          colors: { primary: '#f43f5e', dark: '#0f172a' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Cairo', sans-serif'; } html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">  <!-- شريط التنقل -->  <header class="bg-white shadow-md fixed w-full z-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <h1 class="text-xl font-bold text-primary">ضحايا آدم بلومز</h1>
+        <nav class="space-x-6 space-x-reverse hidden md:block">
+          <a href="#story" class="hover:text-primary">قصص الضحايا</a>
+          <a href="#gallery" class="hover:text-primary">معرض الضحايا</a>
+          <a href="#files" class="hover:text-primary">ملفات الغموض</a>
+          <a href="#quiz" class="hover:text-primary">اختبر نفسك</a>
+          <a href="#submit" class="hover:text-primary">أرسل قصتك</a>
+        </nav>
+      </div>
+    </div>
+  </header>  <!-- القسم الرئيسي -->  <section class="pt-32 pb-20 bg-gradient-to-b from-pink-50 to-white text-center">
+    <h2 class="text-4xl font-bold mb-6">مرحباً في <span class="text-primary">ضحايا آدم بلومز</span></h2>
+    <p class="text-lg text-gray-600 mb-6">في يوم من الأيام، تعرض آدم بلومز لموقف غريب ترك له عقدة كوميدية صغيرة… ومنذ ذلك اليوم قرر أن يكون ‘طبيبًا اجتماعيًا’ لكل الأشخاص المضحكين والمحرجين! الأشخاص في الصور هم قليل من ضحاياه الأكثر شهرة.</p>
+  </section>  <!-- معرض الصور -->  <section id="gallery" class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center mb-12">معرض الضحايا</h3>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <img src="https://i.imgur.com/9Nv14jS.jpeg" class="rounded-2xl shadow hover:scale-105 transition" />
+        <img src="https://i.imgur.com/Dy6Se0j.jpeg" class="rounded-2xl shadow hover:scale-105 transition" />
+        <img src="https://i.imgur.com/mqWeDiV.jpeg" class="rounded-2xl shadow hover:scale-105 transition" />
+        <img src="https://i.imgur.com/7D0xF7P.jpeg" class="rounded-2xl shadow hover:scale-105 transition" />
+      </div>
+    </div>
+  </section>  <!-- ملفات الغموض -->  <section id="files" class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-6">ملفات الغموض الكوميدية</h3>
+      <p class="text-gray-700 mb-6">ورد اسم آدم بلومز في ملفات غامضة مليئة بالمواقف المضحكة أكثر من 67 مرة! كل ملف يحكي موقفًا كوميديًا جنوني وهو الآن يجمع هذه القصص لتحويلها إلى فيديوهات ساخرة لا تُنسى. الصور المعروضة هي بعض حالات الضحك التي مر بها.</p>
+      <img src="https://i.imgur.com/Kf1ZGAN.png" class="rounded-2xl shadow mx-auto" style="max-width:400px;" />
+    </div>
+  </section>  <!-- اختبار كوميدي -->  <section id="quiz" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-6">أي نوع من ضحايا آدم بلومز أنت؟</h3>
+      <form id="quizForm" class="space-y-4">
+        <label class="block text-gray-700">اختر الإجابة الأقرب لك:</label>
+        <select id="quizSelect" class="w-full p-3 rounded-lg text-black">
+          <option value="المضحك الأبله">المضحك الأبله</option>
+          <option value="الضائع الحزين">الضائع الحزين</option>
+          <option value="المستعجل الساخر">المستعجل الساخر</option>
+          <option value="المراقب الصامت">المراقب الصامت</option>
+        </select>
+        <button type="submit" class="bg-primary px-6 py-3 rounded-xl font-semibold">اكتشف نتيجتك</button>
+      </form>
+      <p id="quizResult" class="mt-6 text-lg font-bold text-primary"></p>
+    </div>
+  </section>  <!-- نموذج إرسال القصص -->  <section id="submit" class="py-20 bg-dark text-white">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-6">أرسل قصتك</h3>
+      <p class="mb-8 text-gray-300">شارك مواقفك المضحكة أو المحرجة ليتم تحويلها إلى حلقة كوميدية على حساب آدم بلومز</p>
+      <form onsubmit="event.preventDefault(); alert('تم إرسال قصتك (واجهة فقط بدون خادم)');" class="space-y-4">
+        <input type="text" placeholder="الاسم" required class="w-full p-3 rounded-lg text-black" />
+        <input type="email" placeholder="البريد الإلكتروني" required class="w-full p-3 rounded-lg text-black" />
+        <textarea placeholder="قصتك" rows="5" required class="w-full p-3 rounded-lg text-black"></textarea>
+        <button class="bg-primary px-6 py-3 rounded-xl font-semibold">إرسال</button>
+      </form>
+    </div>
+  </section>  <footer class="bg-black text-gray-400 text-center py-6 text-sm">
+    جميع الحقوق محفوظة © <span id="year"></span> - ضحايا آدم بلومز
+  </footer>  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('quizForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var result = document.getElementById('quizSelect').value;
+      document.getElementById('quizResult').textContent = 'نتيجتك: ' + result + '!';
+    });
+  </script></body>
+  </html>
